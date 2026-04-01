@@ -10,10 +10,9 @@ from .models import (
 class CustomUserAdmin(UserAdmin):
     list_display  = ('username', 'email', 'first_name', 'last_name', 'role', 'is_staff')
     list_filter   = ('role', 'is_staff', 'is_active')
-    list_editable = ('role',)          # ← jadvaldan to'g'ridan o'zgartirish
+    list_editable = ('role',)        
     search_fields = ('username', 'email', 'first_name', 'last_name')
 
-    # Rol o'zgartirish uchun action
     actions = ['make_user', 'make_seller', 'make_admin']
 
     def make_user(self, request, queryset):
@@ -33,7 +32,7 @@ class CustomUserAdmin(UserAdmin):
 
     fieldsets = UserAdmin.fieldsets + (
         ("Qo'shimcha", {
-            'fields': ('phone', 'avatar', 'bio', 'role')   # ← role qo'shildi
+            'fields': ('phone', 'avatar', 'bio', 'role')  
         }),
     )
     add_fieldsets = UserAdmin.add_fieldsets + (

@@ -79,7 +79,7 @@ def product_create_view(request):
             stock       = stock,
             is_active   = is_active,
             category_id = category_id or None,
-            seller      = request.user,   # ✅ YANGI: seller belgilanadi
+            seller      = request.user, 
         )
         if image:
             product.image = image
@@ -130,8 +130,6 @@ def product_edit_view(request, pk):
         'categories': categories,
         'action':     'Tahrirlash',
     })
-
-
 
 @user_passes_test(is_seller, login_url='login')
 def product_delete_view(request, pk):
@@ -236,12 +234,6 @@ def product_detail_view(request, pk):
     })
 
 
-
-
-
-
-
-
 @login_required
 def product_like_view(request, pk):
     product = get_object_or_404(Product, pk=pk)
@@ -257,12 +249,6 @@ def recently_viewed_view(request):
         user=request.user
     ).select_related('product').order_by('-viewed_at')[:20]
     return render(request, 'products/recently_viewed.html', {'recently_viewed': items})
-
-
-
-
-
-
 
 
 @login_required
@@ -312,18 +298,6 @@ def comment_delete_view(request, pk):
         return redirect('product-detail', pk=product_pk)
 
     return redirect('product-detail', pk=comment.product.pk)
-
-
-
-
-
-
-
-
-
-
-
-
 
 def get_or_create_cart(user):
     cart, _ = Cart.objects.get_or_create(user=user)
@@ -375,12 +349,6 @@ def cart_clear_view(request):
         cart.items.all().delete()
         messages.success(request, "Savat tozalandi!")
     return redirect('cart')
-
-
-
-
-
-
 
 @login_required
 def order_create_view(request):
@@ -549,14 +517,6 @@ def order_cancel_view(request, pk):
         else:
             messages.error(request, "Bu buyurtmani bekor qilib bo'lmaydi!")
     return redirect('order-detail', pk=pk)
-
-
-
-
-
-
-
-
 
 def seller_required(view_func):
     @login_required
@@ -867,14 +827,6 @@ def refund_request_view(request, order_id):
     return render(request, 'refund_request.html', {'order': order})
 
 
-
-
-
-
-
-
-
-
 def get_client_ip(request):
 
     x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
@@ -958,13 +910,6 @@ def activity_log_view(request):
 def is_admin(user):
     return user.is_staff
 
-
-
-
-
-
-
-
 @login_required
 def wishlist_view(request):
     items = Wishlist.objects.filter(user=request.user).select_related('product__category')
@@ -1004,13 +949,6 @@ def wishlist_add_to_cart_view(request, item_id):
         cart_item.save()
     messages.success(request, f"'{wish_item.product.name}' savatga qo'shildi!")
     return redirect('wishlist')
-
-
-
-
-
-
-
 
 @login_required
 def compare_view(request):
@@ -1057,16 +995,6 @@ def compare_clear_view(request):
     messages.success(request, "Taqqoslash ro'yxati tozalandi!")
     return redirect('compare')
 
-
-
-
-
-
-
-
-
-
-
 @login_required
 def question_create_view(request, product_id):
     product = get_object_or_404(Product, pk=product_id)
@@ -1082,10 +1010,6 @@ def question_create_view(request, product_id):
         else:
             messages.error(request, "Savol matni bo'sh bo'lishi mumkin emas!")
     return redirect('product-detail', pk=product_id)
-
-
-
-
 
 @login_required
 def answer_create_view(request, question_id):
@@ -1103,7 +1027,7 @@ def answer_create_view(request, question_id):
                 question        = question,
                 user            = request.user,
                 text            = text,
-                is_staff_answer = False,  # Seller uchun False
+                is_staff_answer = False,
             )
             messages.success(request, "✅ Javob qo'shildi!")
 
@@ -1121,14 +1045,6 @@ def question_delete_view(request, pk):
         question.delete()
         messages.success(request, "Savol o'chirildi!")
     return redirect('product-detail', pk=product_pk)
-
-
-
-
-
-
-
-
 
 @login_required
 def apply_coupon_view(request):
@@ -1165,13 +1081,6 @@ def remove_coupon_view(request):
     request.session.pop('coupon_discount', None)
     messages.info(request, "Kupon olib tashlandi.")
     return redirect('cart')
-
-
-
-
-
-
-
 
 @login_required
 def address_list_view(request):
@@ -1236,24 +1145,6 @@ def address_set_default_view(request, pk):
     return redirect('address-list')
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 def send_otp_email(user):
     EmailOTP.objects.filter(user=user).delete()
     otp = EmailOTP.objects.create(user=user)
@@ -1279,12 +1170,6 @@ def _log(user, action, desc='', request=None):
     if request:
         ip = request.META.get('HTTP_X_FORWARDED_FOR', request.META.get('REMOTE_ADDR'))
     ActivityLog.objects.create(user=user, action=action, description=desc, ip_address=ip)
-
-
-
-
-
-
 
 
 def register_view(request):
@@ -1383,15 +1268,13 @@ def login_view(request):
             if user.is_staff or user.role == 'admin':
                 return redirect('admin_dashboard')
             elif user.role == 'seller':
-                return redirect('product-list')   # yoki seller dashboard
+                return redirect('product-list')
             else:
                 return redirect('user_dashboard')
 
         messages.error(request, "Karta raqami / username yoki parol xato!")
 
     return render(request, 'auth/login.html')
-
-
 
 def logout_view(request):
     if request.method == 'POST':
@@ -1629,7 +1512,7 @@ def admin_dashboard(request):
                 u = CustomUser.objects.get(id=user_id)
                 u.role = new_role
                 if new_role == 'admin':
-                    u.is_staff = True    # admin panelga ham kirsin
+                    u.is_staff = True  
                 else:
                     u.is_staff = False
                 u.save()

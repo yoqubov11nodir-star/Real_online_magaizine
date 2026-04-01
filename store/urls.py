@@ -87,9 +87,9 @@ urlpatterns = [
     path('change-password/', views.change_password_view, name='change-password'),
 
 
-    path('dashboard/', views.user_dashboard, name='user_dashboard'),  # user
-    path('admin/', views.admin_dashboard, name='admin-dashboard'),  # ✅ tire
-    path('seller/', views.seller_dashboard, name='seller-dashboard'),  # ✅ tire
+    path('dashboard/', views.user_dashboard, name='user_dashboard'),
+    path('admin/', views.admin_dashboard, name='admin-dashboard'),
+    path('seller/', views.seller_dashboard, name='seller-dashboard'),
 
     path('orders/<int:order_id>/refund/', views.refund_request_view, name='refund-request'),
 
